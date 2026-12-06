@@ -2,6 +2,11 @@ import ICAL from 'ical.js';
 
 const EXPANSION_START_DAYS = 90;
 const EXPANSION_END_DAYS = 365;
+const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+function hideEmails(value = '') {
+  return value.replace(EMAIL_PATTERN, '').replace(/\s{2,}/g, ' ').trim();
+}
 
 function toDate(icalTime) {
   return icalTime?.toJSDate?.() ?? null;
@@ -16,9 +21,9 @@ function eventDetails(component) {
 
   return {
     event,
-    title: event.summary || 'Untitled event',
-    description: event.description || '',
-    location: event.location || '',
+    title: hideEmails(event.summary || 'Untitled event'),
+    description: hideEmails(event.description || ''),
+    location: hideEmails(event.location || ''),
     start,
     end,
     allDay,

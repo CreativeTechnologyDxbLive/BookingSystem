@@ -29,7 +29,7 @@ export default function OutlookCalendar({ room, onStatusChange }) {
       }
     } catch (requestError) {
       if (signal.aborted || requestError.name === 'AbortError') return;
-      setError('Unable to load this Outlook calendar right now.');
+      setError('No booking right now.');
       setStatus('error');
     }
   }, [room.proxyPath]);

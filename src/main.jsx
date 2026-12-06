@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import meetingRooms from './data/meetingInfo';
-import tdraLogo from './Assets/logo.png';
+import tdraLogo from './Assets/LOGO.jpeg';
 import OutlookCalendar from './components/OutlookCalendar';
 import './QuestionsPage.css';
 
@@ -23,10 +23,6 @@ function Home() {
       <header className="topbar">
         <div className="brand" aria-label="Booking System home">
           <img className="brand-logo" src={tdraLogo} alt="TDRA bilingual logo" />
-          <div>
-            <p className="eyebrow">ENS Workspace</p>
-            <h1>Meeting Room Booking</h1>
-          </div>
         </div>
         <div className="today-badge">
           <span className="status-dot" aria-hidden="true" />

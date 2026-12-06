@@ -7,7 +7,7 @@ button { font: inherit; }
 .home-container { max-width: 1240px; margin: 0 auto; padding: 28px 34px 26px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 13px; }
-.brand-logo { width: 122px; height: 48px; object-fit: contain; object-position: left center; }
+.brand-logo { width: 190px; height: 74px; object-fit: contain; object-position: left center; }
 h1, h2, h3, p { margin: 0; }
 h1 { font: 700 18px 'Space Grotesk'; color: #10233f; }
 .eyebrow { color: #7690ae; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -32,8 +32,9 @@ h2 { max-width: 650px; font: 600 clamp(30px, 4vw, 47px)/1.08 'Space Grotesk'; le
 .calendar-card { overflow: hidden; border: 1px solid #dbe4ed; border-radius: 16px; background: #fff; box-shadow: 0 14px 35px #203a5c0c; }
 .calendar-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #edf1f5; }
 .calendar-header h3 { margin-top: 5px; font: 600 20px 'Space Grotesk'; color: #10233f; }
-.iframe-wrap { min-height: 600px; background: #fff; }
+.iframe-wrap { position: relative; min-height: 600px; background: #fff; }
 .iframe-wrap iframe { display: block; width: 100%; min-height: 600px; }
+.iframe-wrap::after { content: ''; position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; height: 48px; background: #fff; pointer-events: none; }
 .empty-state { padding: 70px; text-align: center; color: #7690ae; }
 .outlook-calendar-wrap { min-height: 600px; background: #fff; }
 .calendar-message { min-height: 600px; display: grid; place-items: center; padding: 40px; color: #7690ae; font-size: 15px; }
