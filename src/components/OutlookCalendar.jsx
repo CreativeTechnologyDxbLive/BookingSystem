@@ -28,7 +28,7 @@ export default function OutlookCalendar({ room }) {
         setStatus('connected');
       }
     } catch (requestError) {
-      if (requestError.name === 'AbortError') return;
+      if (signal.aborted || requestError.name === 'AbortError') return;
       setError('Unable to load this Outlook calendar right now.');
       setStatus('error');
     }

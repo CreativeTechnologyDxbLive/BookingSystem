@@ -65,9 +65,9 @@ function expandRecurringEvent(component, details, rangeStart, rangeEnd) {
 export function parseIcsEvents(icsText) {
   const calendar = new ICAL.Component(ICAL.parse(icsText));
   const rangeStart = ICAL.Time.now();
-  rangeStart.addDuration(ICAL.Duration.fromDays(-EXPANSION_START_DAYS));
+  rangeStart.addDuration(ICAL.Duration.fromSeconds(-EXPANSION_START_DAYS * 24 * 60 * 60));
   const rangeEnd = ICAL.Time.now();
-  rangeEnd.addDuration(ICAL.Duration.fromDays(EXPANSION_END_DAYS));
+  rangeEnd.addDuration(ICAL.Duration.fromSeconds(EXPANSION_END_DAYS * 24 * 60 * 60));
   const events = [];
 
   for (const component of calendar.getAllSubcomponents('vevent')) {
