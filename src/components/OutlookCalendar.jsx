@@ -6,7 +6,7 @@ import { parseIcsEvents } from '../utils/parseIcsEvents';
 
 const REFRESH_INTERVAL = 60_000;
 
-export default function OutlookCalendar({ room }) {
+export default function OutlookCalendar({ room, onStatusChange }) {
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
@@ -33,6 +33,10 @@ export default function OutlookCalendar({ room }) {
       setStatus('error');
     }
   }, [room.proxyPath]);
+
+  useEffect(() => {
+    onStatusChange?.(status);
+  }, [onStatusChange, status]);
 
   useEffect(() => {
     const controller = new AbortController();

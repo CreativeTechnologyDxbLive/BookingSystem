@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import meetingRooms from './data/meetingInfo';
 import tdraLogo from './Assets/logo.png';
@@ -8,6 +8,15 @@ import './QuestionsPage.css';
 function Home() {
   const initialRoom = useMemo(() => meetingRooms?.[0] ?? null, []);
   const [activeRoom, setActiveRoom] = useState(initialRoom);
+  const [outlookConnected, setOutlookConnected] = useState(false);
+  const handleOutlookStatus = useCallback((status) => {
+    setOutlookConnected(status === 'connected');
+  }, []);
+
+  const handleRoomSelect = (room) => {
+    setActiveRoom(room);
+    setOutlookConnected(false);
+  };
 
   return (
     <main className="home-container">
@@ -43,7 +52,7 @@ function Home() {
             key={room.name}
             type="button"
             className={`room-tab ${activeRoom?.name === room.name ? 'active' : ''}`}
-            onClick={() => setActiveRoom(room)}
+            onClick={() => handleRoomSelect(room)}
             aria-pressed={activeRoom?.name === room.name}
           >
             <span className="room-icon" aria-hidden="true">▦</span>
@@ -61,11 +70,11 @@ function Home() {
             <p className="eyebrow">Live schedule</p>
             <h3>{activeRoom?.name ?? 'No room selected'}</h3>
           </div>
-          {activeRoom?.provider === 'Google Calendar' && <span className="connected-label"><span className="status-dot" /> Connected</span>}
+          {(activeRoom?.provider === 'Google Calendar' || outlookConnected) && <span className="connected-label"><span className="status-dot" /> Connected</span>}
         </div>
         {activeRoom ? (
           activeRoom.provider === 'Outlook Calendar' ? (
-            <OutlookCalendar room={activeRoom} />
+            <OutlookCalendar room={activeRoom} onStatusChange={handleOutlookStatus} />
           ) : (
             <div className="iframe-wrap">
               <iframe
