@@ -35,5 +35,15 @@ h2 { max-width: 650px; font: 600 clamp(30px, 4vw, 47px)/1.08 'Space Grotesk'; le
 .iframe-wrap { min-height: 600px; background: #fff; }
 .iframe-wrap iframe { display: block; width: 100%; min-height: 600px; }
 .empty-state { padding: 70px; text-align: center; color: #7690ae; }
+.outlook-calendar-wrap { min-height: 600px; background: #fff; }
+.calendar-message { min-height: 600px; display: grid; place-items: center; padding: 40px; color: #7690ae; font-size: 15px; }
+.error-message { color: #a65050; }
+.outlook-calendar-wrap .fc { --fc-border-color: #edf1f5; --fc-button-bg-color: #0d6e72; --fc-button-border-color: #0d6e72; --fc-button-hover-bg-color: #09595d; --fc-button-hover-border-color: #09595d; --fc-button-active-bg-color: #09595d; --fc-button-active-border-color: #09595d; --fc-list-event-hover-bg-color: #f1f8f7; color: #38516e; font-family: 'DM Sans', sans-serif; }
+.outlook-calendar-wrap .fc .fc-toolbar { padding: 18px 24px; margin-bottom: 0; border-bottom: 1px solid #edf1f5; }
+.outlook-calendar-wrap .fc .fc-toolbar-title { color: #10233f; font: 600 20px 'Space Grotesk'; }
+.outlook-calendar-wrap .fc .fc-button { border-radius: 7px; font-size: 12px; font-weight: 600; box-shadow: none; }
+.outlook-calendar-wrap .fc .fc-list-day-cushion { background: #f7fafc; color: #38516e; }
+.outlook-calendar-wrap .fc .fc-list-event-time, .outlook-calendar-wrap .fc .fc-list-event-title { font-size: 14px; }
+.outlook-calendar-wrap .fc .fc-list-event-title a { color: #1a3552; }
 footer { padding-top: 18px; text-align: center; color: #8a9db3; font-size: 12px; }
-@media (max-width: 700px) { .home-container { padding: 20px 16px; } .today-badge { display: none; } .intro { align-items: start; flex-direction: column; padding: 55px 0 28px; } .room-count { flex-direction: row; align-items: baseline; gap: 8px; } .room-nav { grid-template-columns: 1fr; } .calendar-header { padding: 17px; } .iframe-wrap, .iframe-wrap iframe { min-height: 540px; } }
+@media (max-width: 700px) { .home-container { padding: 20px 16px; } .today-badge { display: none; } .intro { align-items: start; flex-direction: column; padding: 55px 0 28px; } .room-count { flex-direction: row; align-items: baseline; gap: 8px; } .room-nav { grid-template-columns: 1fr; } .calendar-header { padding: 17px; } .iframe-wrap, .iframe-wrap iframe, .outlook-calendar-wrap { min-height: 540px; } .outlook-calendar-wrap .fc .fc-toolbar { padding: 14px; gap: 8px; flex-wrap: wrap; } .outlook-calendar-wrap .fc .fc-toolbar-title { font-size: 16px; } }

@@ -10,6 +10,7 @@ export const meetingRooms = [
     name: 'Meeting Room 2',
     provider: 'Outlook Calendar',
     src: 'https://outlook.live.com/owa/calendar/00000000-0000-0000-0000-000000000000/d45fbdf7-c3e3-4fe3-bade-203ae1567238/cid-46123DFF10E4B8DD/calendar.ics',
+    proxyPath: '/api/outlook-calendar',
     height: 600,
     width: '100%',
   },

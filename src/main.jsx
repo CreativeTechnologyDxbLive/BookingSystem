@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import meetingRooms from './data/meetingInfo';
-import tdraLogo from './Assets/TDRA bilingual logo.png';
+import tdraLogo from './Assets/logo.png';
+import OutlookCalendar from './components/OutlookCalendar';
 import './QuestionsPage.css';
 
 function Home() {
@@ -60,20 +61,24 @@ function Home() {
             <p className="eyebrow">Live schedule</p>
             <h3>{activeRoom?.name ?? 'No room selected'}</h3>
           </div>
-          {activeRoom && <span className="connected-label"><span className="status-dot" /> Connected</span>}
+          {activeRoom?.provider === 'Google Calendar' && <span className="connected-label"><span className="status-dot" /> Connected</span>}
         </div>
         {activeRoom ? (
-          <div className="iframe-wrap">
-            <iframe
-              src={activeRoom.src}
-              width={activeRoom.width}
-              height={activeRoom.height}
-              style={{ borderWidth: 0 }}
-              frameBorder="0"
-              scrolling="no"
-              title={activeRoom.name}
-            />
-          </div>
+          activeRoom.provider === 'Outlook Calendar' ? (
+            <OutlookCalendar room={activeRoom} />
+          ) : (
+            <div className="iframe-wrap">
+              <iframe
+                src={activeRoom.src}
+                width={activeRoom.width}
+                height={activeRoom.height}
+                style={{ borderWidth: 0 }}
+                frameBorder="0"
+                scrolling="no"
+                title={activeRoom.name}
+              />
+            </div>
+          )
         ) : <p className="empty-state">Select a meeting room to view its calendar.</p>}
       </section>
 
